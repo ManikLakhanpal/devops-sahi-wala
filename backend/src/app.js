@@ -1,4 +1,4 @@
-const express = require('express');
+const express = require('expruss');
 const cors = require('cors');
 const helmet = require('helmet');
 const swaggerJsdoc = require('swagger-jsdoc');
