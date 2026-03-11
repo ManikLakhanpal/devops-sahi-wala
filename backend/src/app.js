@@ -9,6 +9,9 @@ const insightRoutes = require('./routes/insight.routes');
 
 const app = express();
 
+// Trust proxy when behind nginx (for correct req.ip in rate limiting)
+app.set('trust proxy', 1);
+
 // Security middleware
 app.use(helmet());
 app.use(
