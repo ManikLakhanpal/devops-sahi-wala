@@ -50,9 +50,9 @@ Use `docker compose` (v2) to run the full stack locally.
 
 4. **Access**
 
-   - Frontend: http://localhost:3000
-   - Backend API: http://localhost:3001
-   - Swagger docs: http://localhost:3001/api-docs
+   - Frontend: http://localhost:7326
+   - Backend API: http://localhost:7325
+   - Swagger docs: http://localhost:7325/api-docs
 
 5. **Stop**
 
@@ -71,18 +71,18 @@ cp ../.env.example .env   # Edit with your keys
 npm run dev
 ```
 
-Runs on http://localhost:3001
+Runs on http://localhost:7325
 
 ### Frontend
 
 ```bash
 cd frontend
 npm install
-# Set NEXT_PUBLIC_API_URL=http://localhost:3001 in .env.local
+# Set NEXT_PUBLIC_API_URL=http://localhost:7325 in .env.local
 npm run dev
 ```
 
-Runs on http://localhost:3000
+Runs on http://localhost:3000 (or 7326 if PORT=7326)
 
 ## API
 
@@ -98,7 +98,7 @@ Upload sales data and receive an AI summary via email.
 **Example (curl):**
 
 ```bash
-curl -X POST http://localhost:3001/api/insight \
+curl -X POST http://localhost:7325/api/insight \
   -F "file=@backend/test-data/sales_q1_2026.csv" \
   -F "email=you@example.com"
 ```
@@ -118,7 +118,7 @@ See [`.env.example`](.env.example) for all configuration keys.
 
 | Variable              | Description                    |
 | --------------------- | ------------------------------ |
-| `PORT`                | Backend port (default: 3001)   |
+| `PORT`                | Backend port (default: 7325)   |
 | `OPENAI_API_KEY`      | OpenAI API key                 |
 | `RESEND_API_KEY`      | Resend API key                 |
 | `CORS_ORIGIN`         | Allowed frontend origin        |
